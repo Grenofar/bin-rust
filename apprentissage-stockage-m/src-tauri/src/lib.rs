@@ -14,7 +14,8 @@ pub fn run() {
             greet,
             stockagetemp,
             chargercarnet,
-            ajout
+            ajout,
+            guitemp
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
@@ -49,4 +50,15 @@ fn ajout(table: String, valeur: String) {
     let mut carnet: HashMap<String, String> = serde_json::from_str(&texte).unwrap_or_default();
     carnet.insert(table, valeur);
     fs::write("carnet.json", serde_json::to_string(&carnet).unwrap()).unwrap();
+}
+#[tauri::command]
+fn guitemp() -> String {
+    let texte = fs::read_to_string("carnet.json").unwrap_or_default();
+    let mut carnet: HashMap<String, String> = serde_json::from_str(&texte).unwrap_or_default();
+    let mut html = String::new();
+    for (nom, valeur) in carnet.iter() {
+        html = html + &format!("<h1>{nom}: {valeur}</h1>");
+    }
+    println!("Fonction executé");
+    html
 }

@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "identifier": "com.grnfr.apprentissage-stockage-m",
   "build": {
+    "beforeDevCommand": "npx live-server src --port=1420 --no-browser",
+    "devUrl": "http://localhost:1420",
     "frontendDist": "../src"
   },
   "app": {
